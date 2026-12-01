@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { MessageCircle } from "lucide-react";
-import { Footer, Header } from "../components";
+import { Header } from "../components";
+import { OinelovoFooter } from "../components/OinelovoChrome";
+import { homeNavigation } from "../lib";
 import { ProjectDialog } from "../components/ProjectDialog";
 import { PromotionBanner } from "../components/PromotionBanner";
 import { Contacts } from "../sections/Contacts";
@@ -26,7 +28,7 @@ export function Home() {
         <AboutUs />
         <HomeContacts />
       </main>
-      <Footer variant="landing" />
+      <OinelovoFooter links={homeNavigation} />
       {inquiryOpen && (
         <ProjectDialog
           title="Подберём ваш участок"

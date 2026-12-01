@@ -146,9 +146,10 @@ export interface MapDestination {
   navigatorUrl: string;
 }
 
-// Fill in the entrance location before enabling coordinate copying/navigation.
 // Empty values keep the respective action visibly unavailable.
 export const oinelovoLocation: MapDestination = {
   coordinates: "60.264162, 30.416167",
-  navigatorUrl: "",
+  navigatorUrl: `yandexnavi://map_search?text=${encodeURIComponent(
+    "Ламповая улица, массив Ойнелово",
+  )}`,
 };
