@@ -10,6 +10,7 @@ type ProjectDialogProps = {
   className?: string;
   closeDisabled?: boolean;
   icon?: ReactNode;
+  hideHeader?: boolean;
 };
 
 export const ProjectDialog = ({
@@ -19,6 +20,7 @@ export const ProjectDialog = ({
   className,
   closeDisabled = false,
   icon,
+  hideHeader = false,
 }: ProjectDialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -67,6 +69,9 @@ export const ProjectDialog = ({
           onClose();
       }}
     >
+      {hideHeader ? (
+        <h2 className="sr-only" id={titleId}>{title}</h2>
+      ) : (
       <div className="project-dialog__header">
         <div className="tw:flex tw:min-w-0 tw:items-center tw:gap-3">
           {icon && (
@@ -89,7 +94,8 @@ export const ProjectDialog = ({
           <span>Закрыть</span>
         </button>
       </div>
-      <div className="project-dialog__body">{children}</div>
+      )}
+      <div className="project-dialog__body" tabIndex={hideHeader ? -1 : undefined} autoFocus={hideHeader}>{children}</div>
     </dialog>
   );
 };

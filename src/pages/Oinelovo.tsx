@@ -9,12 +9,18 @@ import {
   ChevronRight,
   Clock3,
   Fence,
+  HousePlus,
+  Store,
+  GraduationCap,
+  MountainSnow,
+  type LucideIcon,
   MapPin,
   Plus,
   Navigation,
   Ruler,
   ShoppingBag,
   Trees,
+  X,
   Wallet,
   Zap,
 } from "lucide-react";
@@ -49,6 +55,18 @@ import "./Oinelovo.css";
 
 const project = projectPageConfig["oynelovskie-dali"];
 const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`;
+// Add the public Yandex Maps collection URL here.
+const aboutSectionIcons: Record<string, LucideIcon> = {
+  'Внутренняя инфраструктура мини-поселка': HousePlus,
+  'Магазины и сервисы': Store,
+  'Социальная сфера': GraduationCap,
+  'Активный отдых': MountainSnow,
+};
+
+const nearbyPlacesMapUrl = 'https://yandex.ru/maps/?um=constructor%3A5756f3882463155f24075d982d9a3493f1310a3146687a974ffe8dd5b9119fd8&source=constructorLink';
+const nearbyLeisureDescription =
+  'Озера, экотропы, конные клубы и общественные парки в пределах 20-30 мин на машине. Подготовили все в удобном списке через Яндекс.карты';
+
 const plotNumbers = new Map(mapZones.map((zone) => [zone.plotId, zone.number]));
 const pluralRules = new Intl.PluralRules("ru-RU");
 const parcelWords = {
@@ -847,25 +865,39 @@ export function Oinelovo() {
           </button>
         </ProjectDialog>
       )}
-      {/* TODO: Implement about dialog */}
       {dialog === "about" && (
-        <ProjectDialog title="Ойнеловские дали" onClose={closeDialog}>
-          {infrastructure.map(({ icon: Icon, title, text }) => (
+        <ProjectDialog title="Ойнеловские дали" className="about-dialog" onClose={closeDialog} hideHeader>
+          {infrastructure.map(({ icon, title, text }) => {
+            const Icon = aboutSectionIcons[title] ?? icon;
+            return (
             <article className="oinelovo-detail" key={title}>
-              <Icon size="1.5rem" />
+              <span className="oinelovo-detail__icon">
+                <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
+              </span>
               <div>
                 <h3>{title}</h3>
-                <p>{text}</p>
+                <p>{title === "Активный отдых" ? nearbyLeisureDescription : text}</p>
+                {title === "Активный отдых" && nearbyPlacesMapUrl && (
+                  <a className="oinelovo-text-button" href={nearbyPlacesMapUrl}
+                    target="_blank" rel="noopener noreferrer">
+                    Все места в Яндекс Картах
+                    <ArrowRight size="0.875rem" aria-hidden="true" />
+                    <span className="sr-only">(в новой вкладке)</span>
+                  </a>
+                )}
               </div>
             </article>
-          ))}
-          <button
-            className="oinelovo-button"
-            type="button"
-            onClick={openInquiry}
-          >
-            Записаться на просмотр
-          </button>
+            );
+          })}
+          <div className="about-dialog__actions">
+            <button className="inquiry-button" type="button" onClick={openInquiry}>
+              Записаться на просмотр
+            </button>
+            <button className="project-dialog__close" type="button" onClick={closeDialog}>
+              <X size="1.125rem" aria-hidden="true" />
+              Закрыть
+            </button>
+          </div>
         </ProjectDialog>
       )}
     </div>

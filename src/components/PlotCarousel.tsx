@@ -4,6 +4,9 @@ import type { PlotPhoto } from "../data/individualPlots";
 
 import "./PlotCarousel.css";
 
+const photoUrl = (src: string) =>
+  src.startsWith("https://") ? src : `${import.meta.env.BASE_URL}${src}`;
+
 function Slide({ photo }: { photo: PlotPhoto }) {
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   return (
@@ -20,11 +23,15 @@ function Slide({ photo }: { photo: PlotPhoto }) {
         </span>
       ) : (
         <img
-          src={
-            photo.src.startsWith("https://")
-              ? photo.src
-              : `${import.meta.env.BASE_URL}${photo.src}`
+          src={photoUrl(photo.src)}
+          srcSet={
+            photo.smallSrc && photo.width
+              ? `${photoUrl(photo.smallSrc)} 640w, ${photoUrl(photo.src)} ${photo.width}w`
+              : undefined
           }
+          sizes="(max-width: 56.25rem) 100vw, 60vw"
+          width={photo.width}
+          height={photo.height}
           alt={photo.alt}
           decoding="async"
           className={state === "ready" ? "is-ready" : ""}
